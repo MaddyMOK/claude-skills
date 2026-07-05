@@ -1,0 +1,44 @@
+name: skills-ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate all skills
+        run: python scripts/package.py --all --check
+
+      - name: Check README catalog is up to date
+        run: python scripts/build_index.py --check
+
+  release:
+    # Package .skill files and attach them when you push a version tag (e.g. v1.0.0)
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Package all skills
+        run: python scripts/package.py --all
+
+      - name: Attach .skill files to the release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.skill

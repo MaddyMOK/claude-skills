@@ -1,0 +1,15 @@
+# Build artifacts — .skill files ship via Releases, not the repo
+dist/
+*.skill
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
