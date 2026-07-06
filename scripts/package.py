@@ -15,6 +15,8 @@ import sys
 import zipfile
 from pathlib import Path
 
+from typing import Optional
+
 REPO = Path(__file__).resolve().parent.parent
 SKILLS_DIR = REPO / "skills"
 DIST = REPO / "dist"
@@ -62,7 +64,7 @@ def package(skill_dir: Path) -> Path:
     return out
 
 
-def targets(name: str | None) -> list[Path]:
+def targets(name: Optional[str]) -> list[Path]:
     if name:
         if name.startswith("_"):
             sys.exit(f"'{name}' is a template/private folder and is not packageable.")
